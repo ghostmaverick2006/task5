@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>My Notes</h1>
+        <p>Capture your thoughts and keep them organized.</p>
+      </div>
+      <button id="newNoteBtn" class="primary-btn">+ New Note</button>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes">
+        <select id="sortSelect" aria-label="Sort notes">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">Title A-Z</option>
+          <option value="za">Title Z-A</option>
+        </select>
+      </section>
+
+      <section id="notesContainer" class="notes-grid"></section>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📝</div>
+        <h2>No notes yet</h2>
+        <p>Create your first note to get started.</p>
+        <button id="emptyNewBtn" class="primary-btn">Create Note</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="noteModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Note</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close">×</button>
+      </div>
+
+      <form id="noteForm">
+        <input type="hidden" id="noteId">
+
+        <label for="title">Title</label>
+        <input id="title" type="text" maxlength="80" placeholder="Note title" required>
+
+        <label for="content">Content</label>
+        <textarea id="content" rows="10" maxlength="2000"
+                  placeholder="Write your note here..." required></textarea>
+
+        <div class="form-actions">
+          <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
